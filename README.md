@@ -53,6 +53,7 @@ flowchart LR
     domain -->|"/finbrain/*"| frontend["finbrain-frontend-sigma.vercel.app"]
     domain -->|"/agent/*"| agent["finbrain-agent.vercel.app"]
     domain -->|"/websearch/*"| search["web-search-agent-rho.vercel.app"]
+    domain -->|"/pgl_auth/*"| auth["pglauthfrontend.vercel.app"]
 
     redirect1 --> domain
     redirect2 --> domain
@@ -149,6 +150,11 @@ flowchart LR
     github -->|"other branches"| preview["Vercel preview URL"]
     prod --> config["vercel.json applied<br/>(redirects and rewrites)"]
 ```
+
+Requests under `/pgl_auth` are forwarded to the student sign-up and professor
+panel frontend (`pglauthfrontend.vercel.app`). The address stays
+`www.synapseaisolutions.com/pgl_auth`, because the rewrite is served by this
+project.
 
 The apex domain `synapseaisolutions.com` answers with a 308 redirect to
 `www.synapseaisolutions.com`. That redirect is not configured in this
