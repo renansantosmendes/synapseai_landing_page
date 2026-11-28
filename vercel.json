@@ -10,6 +10,11 @@
       "source": "/finbrain/main",
       "destination": "/finbrain/app/index.html",
       "permanent": true
+    },
+    {
+      "source": "/pgl_auth",
+      "destination": "/pgl_auth/",
+      "permanent": true
     }
   ],
   "rewrites": [
